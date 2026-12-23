@@ -509,7 +509,7 @@ class AssignmentManagementControllerIntegrationTest @Autowired constructor(
             jsonPath("$.data.problems.length()") { value(2) }
             jsonPath("$.data.problems[0].problemId") { value(problems[0].id!!.toString()) }
             jsonPath("$.data.problems[0].blocks[0].text") { value("문제 1") }
-            jsonPath("$.data.problems[0].attemptStatus") { value("CORRECT_FIRST") }
+            jsonPath("$.data.problems[0].attemptStatus") { value("PENDING") }
             jsonPath("$.data.problems[0].studentAnswer.selectedChoiceNumbers[0]") { value(1) }
             jsonPath("$.data.problems[0].studentSolutionFiles[0].fileAssetId") { value(studentSolutionFile.id!!.toString()) }
             jsonPath("$.data.problems[0].teacherSolutionFiles.length()") { value(0) }
@@ -526,6 +526,7 @@ class AssignmentManagementControllerIntegrationTest @Autowired constructor(
         }.andExpect {
             status { isOk() }
             jsonPath("$.data.resultVisibility") { value("RELEASED") }
+            jsonPath("$.data.problems[0].attemptStatus") { value("CORRECT_FIRST") }
             jsonPath("$.data.problems[0].teacherSolutionFiles.length()") { value(1) }
             jsonPath("$.data.problems[0].teacherSolutionFiles[0].explanationId") { value(visibleExplanation.id!!.toString()) }
             jsonPath("$.data.problems[0].teacherSolutionFiles[0].fileAssetId") { value(visibleTeacherSolutionFile.id!!.toString()) }
@@ -657,7 +658,7 @@ class AssignmentManagementControllerIntegrationTest @Autowired constructor(
             status { isOk() }
             jsonPath("$.data.submissionStatus") { value("PARTIAL") }
             jsonPath("$.data.canSolve") { value(true) }
-            jsonPath("$.data.problems[0].attemptStatus") { value("CORRECT_FIRST") }
+            jsonPath("$.data.problems[0].attemptStatus") { value("PENDING") }
             jsonPath("$.data.problems[0].studentAnswer.selectedChoiceNumbers[0]") { value(1) }
             jsonPath("$.data.problems[0].studentAnswer.unknown") { value(false) }
         }
@@ -676,7 +677,7 @@ class AssignmentManagementControllerIntegrationTest @Autowired constructor(
         }.andExpect {
             status { isOk() }
             jsonPath("$.data.submissionStatus") { value("PARTIAL") }
-            jsonPath("$.data.problems[1].attemptStatus") { value("WRONG_FIRST") }
+            jsonPath("$.data.problems[1].attemptStatus") { value("PENDING") }
             jsonPath("$.data.problems[1].studentAnswer.numericAnswer") { value(41) }
         }
 
@@ -687,8 +688,8 @@ class AssignmentManagementControllerIntegrationTest @Autowired constructor(
             status { isOk() }
             jsonPath("$.data.submissionStatus") { value("SUBMITTED") }
             jsonPath("$.data.canSolve") { value(false) }
-            jsonPath("$.data.problems[0].attemptStatus") { value("CORRECT_FIRST") }
-            jsonPath("$.data.problems[1].attemptStatus") { value("WRONG_FIRST") }
+            jsonPath("$.data.problems[0].attemptStatus") { value("PENDING") }
+            jsonPath("$.data.problems[1].attemptStatus") { value("PENDING") }
         }
 
         val submission = assignmentSubmissionRepository.findAll().single { it.assignmentId == assignmentId }
@@ -771,8 +772,8 @@ class AssignmentManagementControllerIntegrationTest @Autowired constructor(
             status { isOk() }
             jsonPath("$.data.submissionStatus") { value("SUBMITTED") }
             jsonPath("$.data.canSolve") { value(false) }
-            jsonPath("$.data.problems[0].attemptStatus") { value("CORRECT_FIRST") }
-            jsonPath("$.data.problems[1].attemptStatus") { value("CORRECT_FIRST") }
+            jsonPath("$.data.problems[0].attemptStatus") { value("PENDING") }
+            jsonPath("$.data.problems[1].attemptStatus") { value("PENDING") }
         }
 
         val submission = assignmentSubmissionRepository.findAll().single { it.assignmentId == assignmentId }
@@ -811,7 +812,7 @@ class AssignmentManagementControllerIntegrationTest @Autowired constructor(
         }.andExpect {
             status { isOk() }
             jsonPath("$.data.submissionStatus") { value("PARTIAL") }
-            jsonPath("$.data.problems[0].attemptStatus") { value("UNKNOWN") }
+            jsonPath("$.data.problems[0].attemptStatus") { value("PENDING") }
             jsonPath("$.data.problems[0].studentAnswer.unknown") { value(true) }
         }
 
