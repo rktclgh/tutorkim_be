@@ -82,6 +82,7 @@ data class AssignmentProblemDetailResponse(
             answer: SubmissionAnswer?,
             studentSolutionFiles: List<SubmissionSolutionFile>,
             teacherSolutionFiles: List<ProblemExplanation>,
+            gradingVisible: Boolean = true,
         ): AssignmentProblemDetailResponse =
             AssignmentProblemDetailResponse(
                 assignmentProblemId = assignmentProblem.id!!,
@@ -90,8 +91,8 @@ data class AssignmentProblemDetailResponse(
                 points = assignmentProblem.points,
                 blocks = blocks,
                 answerType = problem.answerType,
-                attemptStatus = answer?.attemptStatus ?: ProblemAttemptStatus.PENDING,
-                retryCount = answer?.retryCount ?: 0,
+                attemptStatus = answer?.attemptStatus?.takeIf { gradingVisible } ?: ProblemAttemptStatus.PENDING,
+                retryCount = answer?.retryCount?.takeIf { gradingVisible } ?: 0,
                 studentAnswer = answer?.let(AssignmentStudentAnswerResponse::from),
                 studentSolutionFiles = studentSolutionFiles.map(AssignmentSolutionFileResponse::from),
                 teacherSolutionFiles = teacherSolutionFiles.map(AssignmentTeacherSolutionFileResponse::from),

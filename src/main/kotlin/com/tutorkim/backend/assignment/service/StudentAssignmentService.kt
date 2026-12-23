@@ -339,9 +339,14 @@ class StudentAssignmentService(
                 answer = answer,
                 studentSolutionFiles = answer?.id?.let { studentSolutionFilesByAnswerId[it] }.orEmpty(),
                 teacherSolutionFiles = teacherSolutionFilesByProblemId[assignmentProblem.problemId].orEmpty(),
+                gradingVisible = canShowGrading(assignment),
             )
         }
     }
+
+    /** 답안을 저장하면 바로 채점되므로, 공개 전에 채점 결과를 내려주면 보기를 바꿔 가며 정답을 찾을 수 있다. */
+    private fun canShowGrading(assignment: Assignment): Boolean =
+        assignment.resultVisibility != ResultVisibility.HIDDEN_UNTIL_RELEASED
 
     private fun canShowTeacherSolutionFiles(
         assignment: Assignment,
